@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quantity stepper | Lab 3</title>
+    <link rel="stylesheet" href="lab.css" />
+  </head>
+  <body>
+    <header class="lab-header">
+      <img class="logo" src="../midterm-lab-exam/content/f1-logo.svg" alt="F1 Store" />
+      <nav aria-label="Lab drills">
+        <a href="stepper.html" aria-current="page">Stepper</a>
+        <a href="search.html">Search</a>
+        <a href="email.html">Email</a>
+      </nav>
+    </header>
+    <main>
+      <section class="card">
+        <h2>Quantity</h2>
+        <div class="stepper">
+          <button id="dec" type="button" aria-label="Decrease quantity">−</button>
+          <output id="qty" aria-live="polite">1</output>
+          <button id="inc" type="button" aria-label="Increase quantity">+</button>
+        </div>
+        <p class="note">Minimum 1, maximum 4 per product (same limit as the midterm cart).</p>
+      </section>
+    </main>
+    <script src="stepper.js"></script>
+  </body>
+</html>

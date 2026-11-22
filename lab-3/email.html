@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Email check | Lab 3</title>
+    <link rel="stylesheet" href="lab.css" />
+  </head>
+  <body>
+    <header class="lab-header">
+      <img class="logo" src="../midterm-lab-exam/content/f1-logo.svg" alt="F1 Store" />
+      <nav aria-label="Lab drills">
+        <a href="stepper.html">Stepper</a>
+        <a href="search.html">Search</a>
+        <a href="email.html" aria-current="page">Email</a>
+      </nav>
+    </header>
+    <main>
+      <section class="card">
+        <h2>Email check</h2>
+        <label for="email">Email</label>
+        <input id="email" type="text" inputmode="email" placeholder="name@example.com" autocomplete="off" />
+        <p class="msg" id="msg" aria-live="polite"></p>
+      </section>
+    </main>
+    <script src="email.js"></script>
+  </body>
+</html>

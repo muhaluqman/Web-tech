@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Live search | Lab 3</title>
+    <link rel="stylesheet" href="lab.css" />
+  </head>
+  <body>
+    <header class="lab-header">
+      <img class="logo" src="../midterm-lab-exam/content/f1-logo.svg" alt="F1 Store" />
+      <nav aria-label="Lab drills">
+        <a href="stepper.html">Stepper</a>
+        <a href="search.html" aria-current="page">Search</a>
+        <a href="email.html">Email</a>
+      </nav>
+    </header>
+    <main>
+      <section class="card">
+        <h2>Find a product</h2>
+        <label for="q">Search</label>
+        <input id="q" type="search" placeholder="Try “red bull” or “cap”" autocomplete="off" />
+        <p class="note" id="count" aria-live="polite"></p>
+        <ul class="results" id="results"></ul>
+      </section>
+    </main>
+    <script src="search.js"></script>
+  </body>
+</html>
