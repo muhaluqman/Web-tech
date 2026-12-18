@@ -1,4 +1,4 @@
-fetch("../../public/data/products.json")
+fetch("/api/products")
   .then((response) => response.json())
   .then((products) => {
     const grid = document.getElementById("product-grid");

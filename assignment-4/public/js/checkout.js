@@ -35,11 +35,27 @@ form.addEventListener("submit", (event) => {
 
   if (valid) {
     const name = form.elements.name.value.trim();
-    cart = [];
-    saveCart();
-    document.getElementById("checkout-box").innerHTML = `
-      <h2>Thank you, ${name}!</h2>
-      <p>Your order has been placed.</p>
-      <a class="checkout-btn" href="index.html">Continue Shopping</a>`;
+
+    fetch("/api/orders", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: "Bearer " + localStorage.getItem("token"),
+      },
+      body: JSON.stringify({ items: cart }),
+    }).then((response) => {
+      if (response.status === 201) {
+        cart = [];
+        saveCart();
+        document.getElementById("checkout-box").innerHTML = `
+          <h2>Thank you, ${name}!</h2>
+          <p>Your order has been placed.</p>
+          <a class="checkout-btn" href="index.html">Continue Shopping</a>`;
+      } else if (response.status === 401) {
+        location.href = "../auth/login.html"; // not logged in
+      } else {
+        alert("Could not place the order. Please try again.");
+      }
+    });
   }
 });

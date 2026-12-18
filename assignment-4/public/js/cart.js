@@ -34,3 +34,15 @@ function addToCart(product, qty, size) {
 }
 
 updateCartCount();
+
+// Header link: "Sign In" goes to the login page, "Sign Out" removes the token.
+document.querySelectorAll(".sign-in").forEach((link) => {
+  if (localStorage.getItem("token")) {
+    link.textContent = "Sign Out";
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      localStorage.removeItem("token");
+      location.reload();
+    });
+  }
+});
