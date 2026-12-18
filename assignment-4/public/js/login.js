@@ -15,7 +15,7 @@ form.addEventListener("submit", (event) => {
     response.json().then((data) => {
       if (response.ok) {
         localStorage.setItem("token", data.token); // remember that we are logged in
-        location.href = "../shop/index.html";
+        location.href = "/";
       } else {
         error.textContent = data.error;
       }

@@ -14,7 +14,7 @@ form.addEventListener("submit", (event) => {
   }).then((response) =>
     response.json().then((data) => {
       if (response.ok) {
-        location.href = "login.html"; // account created, now sign in
+        location.href = "/login"; // account created, now sign in
       } else {
         error.textContent = data.error;
       }

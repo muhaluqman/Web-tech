@@ -50,9 +50,9 @@ form.addEventListener("submit", (event) => {
         document.getElementById("checkout-box").innerHTML = `
           <h2>Thank you, ${name}!</h2>
           <p>Your order has been placed.</p>
-          <a class="checkout-btn" href="index.html">Continue Shopping</a>`;
+          <a class="checkout-btn" href="/">Continue Shopping</a>`;
       } else if (response.status === 401) {
-        location.href = "../auth/login.html"; // not logged in
+        location.href = "/login"; // not logged in
       } else {
         alert("Could not place the order. Please try again.");
       }

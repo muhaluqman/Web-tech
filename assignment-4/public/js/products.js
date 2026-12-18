@@ -8,7 +8,7 @@ fetch("/api/products")
         (p) => `
         <div class="col">
           <div class="product">
-            <a href="product.html?id=${p.id}"><img class="product-image" src="${p.images[0]}?_hv=2&w=400" alt="${p.name}"></a>
+            <a href="/product?id=${p.id}"><img class="product-image" src="${p.images[0]}?_hv=2&w=400" alt="${p.name}"></a>
             <div class="product-text">
               <p class="product-price">${formatPrice(p.price)}</p>
               <p class="product-description">${p.name}</p>
