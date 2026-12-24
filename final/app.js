@@ -3,6 +3,7 @@ require("dotenv").config({ path: path.join(__dirname, ".env"), quiet: true });
 
 const express = require("express");
 const connectDB = require("./config/db");
+const { notFound, errorHandler } = require("./middlewares/errors");
 const shopRoutes = require("./routes/shop");
 
 const app = express();
@@ -13,6 +14,8 @@ app.set("views", path.join(__dirname, "views"));
 
 app.use(express.static(path.join(__dirname, "public")));
 app.use("/", shopRoutes);
+app.use(notFound);
+app.use(errorHandler);
 
 connectDB().then(() => {
   app.listen(PORT, () => {

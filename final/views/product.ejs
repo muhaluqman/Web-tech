@@ -1,98 +1,35 @@
-<%- include('partials/header', { title: 'McLaren Special Edition Singapore Driver Tee- Unisex', stylesheet: 'product' }) %>
+<%- include('partials/header', { title: product.name, stylesheet: 'product' }) %>
     <p class="product-page-link flex-wrap">
-      <a class="page-anchor" href="#">McLaren</a> /
-      <a class="page-anchor" href="#">McLaren T-Shirts</a> /
-      <a class="page-anchor"> Product ID: 203850621 </a>
+      <a class="page-anchor" href="/">Home</a> /
+      <a class="page-anchor"><%= product.category %></a> /
+      <a class="page-anchor">Product ID: <%= product.id %></a>
     </p>
-    <h1 class="prod-name d-lg-none">
-      McLaren Special Edition Singapore Driver Tee- Unisex
-    </h1>
-    <p class="item-type d-lg-none">Pre-Order Item</p>
+    <h1 class="prod-name d-lg-none"><%= product.name %></h1>
+    <p class="item-type d-lg-none"><%= product.category %></p>
     <section class="product-main flex-column flex-lg-row">
-      <input
-        type="radio"
-        name="gallery"
-        id="pic1"
-        class="gallery-radio"
-        checked
-      />
-      <input type="radio" name="gallery" id="pic2" class="gallery-radio" />
-      <input type="radio" name="gallery" id="pic3" class="gallery-radio" />
-      <input type="radio" name="gallery" id="pic4" class="gallery-radio" />
+      <input type="radio" name="gallery" id="pic1" class="gallery-radio" checked />
       <div class="carousel-gallery flex-row flex-lg-column order-4 order-lg-0">
-        <label for="pic1" class="gallery-item"
-          ><img
-            src="https://images.footballfanatics.com/mclaren-f1-team/mclaren-special-edition-singapore-driver-tee-unisex_ss5_p-203850621+pv-1+u-fa140de0z4tuognc03l6+v-0jjksyn99schv1mde9yv.jpg?_hv=2&w=100"
-            alt="Product image 1"
-        /></label>
-        <label for="pic2" class="gallery-item"
-          ><img
-            src="https://images.footballfanatics.com/mclaren-f1-team/mclaren-special-edition-singapore-driver-tee-unisex_ss5_p-203850621+pv-2+u-fa140de0z4tuognc03l6+v-hphhl5btncxk2xnd5gu6.jpg?_hv=2&w=100"
-            alt="Product image 2"
-        /></label>
-        <label for="pic3" class="gallery-item"
-          ><img
-            src="https://images.footballfanatics.com/mclaren-f1-team/mclaren-special-edition-singapore-driver-tee-unisex_ss5_p-203850621+pv-5+u-fa140de0z4tuognc03l6+v-vv3qbwhrifeg9u6fzoql.jpg?_hv=2&w=100"
-            alt="Product image 3"
-        /></label>
-        <label for="pic4" class="gallery-item"
-          ><img
-            src="https://images.footballfanatics.com/mclaren-f1-team/mclaren-special-edition-singapore-driver-tee-unisex_ss5_p-203850621+pv-6+u-fa140de0z4tuognc03l6+v-srvuuboo9ej2453bnya1.jpg?_hv=2&w=100"
-            alt="Product image 4"
-        /></label>
+        <label for="pic1" class="gallery-item"><img class="img-fluid" src="<%= product.image || '/images/F1-logo-small.svg' %>" alt="<%= product.name %>" /></label>
       </div>
       <div class="featured-image order-3 order-lg-0">
-        <img
-          class="main-img-item main-img-1"
-          src="https://images.footballfanatics.com/mclaren-f1-team/mclaren-special-edition-singapore-driver-tee-unisex_ss5_p-203850621+pv-1+u-fa140de0z4tuognc03l6+v-0jjksyn99schv1mde9yv.jpg?_hv=2&w=1018"
-          alt="Product image 1"
-        />
-        <img
-          class="main-img-item main-img-2"
-          src="https://images.footballfanatics.com/mclaren-f1-team/mclaren-special-edition-singapore-driver-tee-unisex_ss5_p-203850621+pv-2+u-fa140de0z4tuognc03l6+v-hphhl5btncxk2xnd5gu6.jpg?_hv=2&w=1018"
-          alt="Product image 2"
-        />
-        <img
-          class="main-img-item main-img-3"
-          src="https://images.footballfanatics.com/mclaren-f1-team/mclaren-special-edition-singapore-driver-tee-unisex_ss5_p-203850621+pv-5+u-fa140de0z4tuognc03l6+v-vv3qbwhrifeg9u6fzoql.jpg?_hv=2&w=1018"
-          alt="Product image 3"
-        />
-        <img
-          class="main-img-item main-img-4"
-          src="https://images.footballfanatics.com/mclaren-f1-team/mclaren-special-edition-singapore-driver-tee-unisex_ss5_p-203850621+pv-6+u-fa140de0z4tuognc03l6+v-srvuuboo9ej2453bnya1.jpg?_hv=2&w=1018"
-          alt="Product image 4"
-        />
-        <label for="pic2" class="btn-next-image next-1">&gt;</label>
-        <label for="pic3" class="btn-next-image next-2">&gt;</label>
-        <label for="pic4" class="btn-next-image next-3">&gt;</label>
-        <label for="pic1" class="btn-next-image next-4">&gt;</label>
+        <img class="main-img-item main-img-1" src="<%= product.image || '/images/F1-logo-small.svg' %>" alt="<%= product.name %>" />
       </div>
       <div class="product-details order-5 order-lg-0">
-        <h1 class="prod-name d-none d-lg-block">
-          McLaren Special Edition Singapore Driver Tee- Unisex
-        </h1>
-        <p class="item-type d-none d-lg-block">Pre-Order Item</p>
-        <p class="price">US$119.0</p>
+        <h1 class="prod-name d-none d-lg-block"><%= product.name %></h1>
+        <p class="item-type d-none d-lg-block"><%= product.category %></p>
+        <p class="price">US$<%= product.price.toFixed(2) %></p>
+        <p class="item-type"><strong><%= product.stock > 0 ? 'In stock' : 'Out of stock' %></strong></p>
+<% if (product.category === 'Apparel') { %>
         <div class="size-chart">
           <p>Size</p>
           <a href="#">Size Chart</a>
         </div>
-
         <div class="size-options">
-          <label><input type="radio" name="size" /><span>XS</span></label>
-          <label><input type="radio" name="size" /><span>S</span></label>
-          <label><input type="radio" name="size" /><span>M</span></label>
-          <label><input type="radio" name="size" /><span>L</span></label>
-          <label><input type="radio" name="size" /><span>XL</span></label>
-          <label><input type="radio" name="size" /><span>2XL</span></label>
-          <label
-            ><input type="radio" name="size" disabled /><span>3XL</span></label
-          >
+<% ['XS', 'S', 'M', 'L', 'XL', '2XL'].forEach((size) => { %>
+          <label><input type="radio" name="size" /><span><%= size %></span></label>
+<% }) %>
         </div>
-        <p class="size-note">
-          Size sold out? Select your size to see in-stock alternatives
-        </p>
-
+<% } %>
         <div class="buy-row">
           <select class="qty" aria-label="Quantity">
             <option>1</option>
@@ -101,32 +38,18 @@
             <option>4</option>
             <option>5</option>
           </select>
-          <button class="preorder-btn">Add to Cart</button>
+          <button class="preorder-btn" type="button" <%= product.stock === 0 ? 'disabled' : '' %>>Add to Cart</button>
         </div>
 
         <p class="returns">90-Day Returns <a href="#">Learn more</a></p>
 
         <details class="dropdown" open>
           <summary>Description</summary>
-          <p>
-            Support your official RedBull team in the upcoming race week. Dont
-            miss out on exclusive access to Max's merchandise
-          </p>
-        </details>
-        <details class="dropdown">
-          <summary>Details</summary>
-          <ul>
-            <li>Unisex fit</li>
-            <li>Officially licensed McLaren merchandise</li>
-            <li>Product ID: 203850621</li>
-          </ul>
+          <p><%= product.description %></p>
         </details>
         <details class="dropdown">
           <summary>Shipping</summary>
-          <p>
-            Pre-order items ship once they are back in stock. See
-            <a href="#">Delivery &amp; Shipping</a> for more information.
-          </p>
+          <p>See <a href="#">Delivery &amp; Shipping</a> for more information.</p>
         </details>
       </div>
     </section>
@@ -134,85 +57,15 @@
     <section class="also-like">
       <h2 class="also-like-title">You May Also Like</h2>
       <div class="also-like-scroll">
+<% related.forEach((item) => { %>
         <div class="product">
-          <a href="/products/1"
-            ><img
-              class="product-image"
-              src="https://images.footballfanatics.com/red-bull-racing/oracle-red-bull-racing-2026-team-full-zip-hoodie-unisex_ss5_p-203284852+u-giqeakh89roz4j8km2s3+v-f1iofm5cjtgnecprdol8.jpg?_hv=2&w=400"
-              alt="Product"
-          /></a>
+          <a href="/products/<%= item.id %>"><img class="product-image" src="<%= item.image || '/images/F1-logo-small.svg' %>" alt="<%= item.name %>" /></a>
           <div class="product-text">
-            <a href="#" class="product-price"> US$76.00 </a>
-            <p class="product-description">
-              Oracle Red Bull Racing 2026 Team Full Zip Hoodie - Unisex
-            </p>
+            <p class="product-price">US$<%= item.price.toFixed(2) %></p>
+            <p class="product-description"><%= item.name %></p>
           </div>
         </div>
-        <div class="product">
-          <img
-            class="product-image"
-            src="https://images.footballfanatics.com/red-bull-racing/oracle-red-bull-racing-2026-team-set-up-polo_ss5_p-203284846+u-rl80itriba1kzjsfhgrx+v-dq0yskqigutewtqdsetq.jpg?_hv=2&w=400"
-            alt="Product"
-          />
-          <div class="product-text">
-            <p class="product-price">US$100.80</p>
-            <p class="product-description">
-              Oracle Red Bull Racing 2026 Team Set Up Polo
-            </p>
-          </div>
-        </div>
-        <div class="product">
-          <img
-            class="product-image"
-            src="https://images.footballfanatics.com/red-bull-racing/oracle-red-bull-racing-max-verstappen-1:4-2026-orange-helmet_ss5_p-204169263+u-fg5vxder5s6vkjprsjh7+v-ohwl7w9werzax4swo9gp.jpg?_hv=2&w=400"
-            alt="Product"
-          />
-          <div class="product-text">
-            <p class="product-price">US$92.00</p>
-            <p class="product-description">
-              Max Verstappen Red Bull Racing 2026 Orange Lion Helmet - 1:4 Model
-            </p>
-          </div>
-        </div>
-        <div class="product">
-          <img
-            class="product-image"
-            src="https://images.footballfanatics.com/red-bull-racing/oracle-red-bull-racing-classic-racing-jacket-unisex_ss5_p-203495680+u-6pwhr2a5mqklfdiwrdmm+v-qru7h6d6cvnwbzpcdbij.jpg?_hv=2&w=400"
-            alt="Product"
-          />
-          <div class="product-text">
-            <p class="product-price">US$166.40</p>
-            <p class="product-description">
-              Oracle Red Bull Racing Classic racing Jacket - Unisex
-            </p>
-          </div>
-        </div>
-        <div class="product">
-          <img
-            class="product-image"
-            src="https://images.footballfanatics.com/red-bull-racing/oracle-red-bull-racing-2026-team-full-zip-hoodie-unisex_ss5_p-203284852+u-giqeakh89roz4j8km2s3+v-f1iofm5cjtgnecprdol8.jpg?_hv=2&w=400"
-            alt="Product"
-          />
-          <div class="product-text">
-            <p class="product-price">US$76.00</p>
-            <p class="product-description">
-              Oracle Red Bull Racing 2026 Team Full Zip Hoodie - Unisex
-            </p>
-          </div>
-        </div>
-        <div class="product">
-          <img
-            class="product-image"
-            src="https://images.footballfanatics.com/red-bull-racing/oracle-red-bull-racing-2026-team-set-up-polo_ss5_p-203284846+u-rl80itriba1kzjsfhgrx+v-dq0yskqigutewtqdsetq.jpg?_hv=2&w=400"
-            alt="Product"
-          />
-          <div class="product-text">
-            <p class="product-price">US$100.80</p>
-            <p class="product-description">
-              Oracle Red Bull Racing 2026 Team Set Up Polo
-            </p>
-          </div>
-        </div>
+<% }) %>
       </div>
     </section>
 

@@ -14,113 +14,27 @@
       </div>
     </section>
     <section class="featured-products">
-      <a class="view-all-p" href="#">VIEW ALL</a>
+<% if (products.length === 0) { %>
+      <p class="cart-title">No products available</p>
+<% } else { %>
+      <a class="view-all-p" href="/">VIEW ALL</a>
       <div class="row g-0 row-cols-2 row-cols-md-3 row-cols-lg-4 flex-nowrap overflow-x-auto">
+<% products.forEach((product) => { %>
         <div class="col">
-    <div class="product">
-            <a href="/products/1"><img class="product-image" src="https://images.footballfanatics.com/red-bull-racing/oracle-red-bull-racing-2026-team-full-zip-hoodie-unisex_ss5_p-203284852+u-giqeakh89roz4j8km2s3+v-f1iofm5cjtgnecprdol8.jpg?_hv=2&w=400" alt="Product"></a>
+          <div class="product">
+            <a href="/products/<%= product.id %>"><img class="product-image" src="<%= product.image || '/images/F1-logo-small.svg' %>" alt="<%= product.name %>" /></a>
             <div class="product-text">
-              <p class="product-price">
-                  US$76.00
-              </p>
-              <p class="product-description">
-                Oracle Red Bull Racing 2026 Team Full Zip Hoodie - Unisex
-              </p>
+              <p class="product-price">US$<%= product.price.toFixed(2) %></p>
+              <p class="product-description"><%= product.name %></p>
+              <form action="/products/<%= product.id %>" method="get">
+                <button class="add-btn" type="submit">View Product</button>
+              </form>
             </div>
           </div>
         </div>
-        <div class="col">
-    <div class="product">
-            <a href="/products/1"><img class="product-image" src="https://images.footballfanatics.com/red-bull-racing/oracle-red-bull-racing-2026-team-set-up-polo_ss5_p-203284846+u-rl80itriba1kzjsfhgrx+v-dq0yskqigutewtqdsetq.jpg?_hv=2&w=400" alt="Product"></a>
-            <div class="product-text">
-              <p class="product-price">
-                    US$100.80
-                </p>
-              <p class="product-description">
-                Oracle Red Bull Racing 2026 Team Set Up Polo
-              </p>
-            </div>
-          </div>
-        </div>
-        <div class="col">
-    <div class="product">
-            <a href="/products/1"><img class="product-image" src="https://images.footballfanatics.com/red-bull-racing/oracle-red-bull-racing-max-verstappen-1:4-2026-orange-helmet_ss5_p-204169263+u-fg5vxder5s6vkjprsjh7+v-ohwl7w9werzax4swo9gp.jpg?_hv=2&w=400" alt="Product"></a>
-            <div class="product-text">
-              <p class="product-price">
-                    US$92.00
-                </p>
-              <p class="product-description">
-                Max Verstappen Red Bull Racing 2026 Orange Lion Helmet - 1:4 Model
-              </p>
-            </div>
-          </div>
-        </div>
-        <div class="col">
-    <div class="product">
-            <a href="/products/1"><img class="product-image" src="https://images.footballfanatics.com/red-bull-racing/oracle-red-bull-racing-classic-racing-jacket-unisex_ss5_p-203495680+u-6pwhr2a5mqklfdiwrdmm+v-qru7h6d6cvnwbzpcdbij.jpg?_hv=2&w=400" alt="Product"></a>
-            <div class="product-text">
-              <p class="product-price">
-                    US$166.40
-                </p>
-              <p class="product-description">
-                Oracle Red Bull Racing Classic racing Jacket - Unisex
-              </p>
-            </div>
-          </div>
-        </div>
-        <div class="col">
-    <div class="product">
-            <a href="/products/1"><img class="product-image" src="https://images.footballfanatics.com/red-bull-racing/oracle-red-bull-racing-2026-team-full-zip-hoodie-unisex_ss5_p-203284852+u-giqeakh89roz4j8km2s3+v-f1iofm5cjtgnecprdol8.jpg?_hv=2&w=400" alt="Product"></a>
-            <div class="product-text">
-              <p class="product-price">
-                    US$76.00
-                </p>
-              <p class="product-description">
-                Oracle Red Bull Racing 2026 Team Full Zip Hoodie - Unisex
-              </p>
-            </div>
-          </div>
-        </div>
-        <div class="col">
-    <div class="product">
-            <a href="/products/1"><img class="product-image" src="https://images.footballfanatics.com/red-bull-racing/oracle-red-bull-racing-2026-team-set-up-polo_ss5_p-203284846+u-rl80itriba1kzjsfhgrx+v-dq0yskqigutewtqdsetq.jpg?_hv=2&w=400" alt="Product"></a>
-            <div class="product-text">
-              <p class="product-price">
-                    US$100.80
-                </p>
-              <p class="product-description">
-                Oracle Red Bull Racing 2026 Team Set Up Polo
-              </p>
-            </div>
-          </div>
-        </div>
-        <div class="col">
-    <div class="product">
-            <a href="/products/1"><img class="product-image" src="https://images.footballfanatics.com/red-bull-racing/oracle-red-bull-racing-max-verstappen-1:4-2026-orange-helmet_ss5_p-204169263+u-fg5vxder5s6vkjprsjh7+v-ohwl7w9werzax4swo9gp.jpg?_hv=2&w=400" alt="Product"></a>
-            <div class="product-text">
-              <p class="product-price">
-                    US$92.00
-                </p>
-              <p class="product-description">
-                Max Verstappen Red Bull Racing 2026 Orange Lion Helmet - 1:4 Model
-              </p>
-            </div>
-          </div>
-        </div>
-        <div class="col">
-    <div class="product">
-            <a href="/products/1"><img class="product-image" src="https://images.footballfanatics.com/red-bull-racing/oracle-red-bull-racing-classic-racing-jacket-unisex_ss5_p-203495680+u-6pwhr2a5mqklfdiwrdmm+v-qru7h6d6cvnwbzpcdbij.jpg?_hv=2&w=400" alt="Product"></a>
-            <div class="product-text">
-              <p class="product-price">
-                    US$166.40
-                </p>
-              <p class="product-description">
-                Oracle Red Bull Racing Classic racing Jacket - Unisex
-              </p>
-            </div>
-          </div>
-        </div>
+<% }) %>
       </div>
+<% } %>
     </section>
     <section class="full-media">
        <img
