@@ -1,0 +1,3 @@
+# private settings and downloaded packages must never be uploaded
+.env
+node_modules/
