@@ -9,7 +9,10 @@
 
 ## Run
 
+Copy `.env.example` to `.env` and set `MONGO_URI` (and `PORT` if needed).
+
 ```
 npm install
+npm run seed
 npm start
 ```
