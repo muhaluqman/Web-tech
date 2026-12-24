@@ -13,12 +13,30 @@
         </div>
       </div>
     </section>
-    <section class="featured-products">
-<% if (products.length === 0) { %>
+    <section class="featured-products" id="products">
+      <form class="shop-filters" action="/#products" method="get">
+        <input type="text" name="q" value="<%= q %>" placeholder="Search products" aria-label="Search products" />
+        <select name="category" aria-label="Category">
+          <option value="">All categories</option>
+<% categories.forEach((item) => { %>
+          <option value="<%= item %>" <%= item === category ? 'selected' : '' %>><%= item %></option>
+<% }) %>
+        </select>
+        <select name="sort" aria-label="Sort by">
+          <option value="newest" <%= sort === 'newest' ? 'selected' : '' %>>Newest</option>
+          <option value="price_asc" <%= sort === 'price_asc' ? 'selected' : '' %>>Price: low to high</option>
+          <option value="price_desc" <%= sort === 'price_desc' ? 'selected' : '' %>>Price: high to low</option>
+        </select>
+        <button class="add-btn" type="submit">Search</button>
+      </form>
+<% if (storeIsEmpty) { %>
       <p class="cart-title">No products available</p>
+<% } else if (total === 0) { %>
+      <p class="cart-title">No products match your search</p>
 <% } else { %>
-      <a class="view-all-p" href="/">VIEW ALL</a>
-      <div class="row g-0 row-cols-2 row-cols-md-3 row-cols-lg-4 flex-nowrap overflow-x-auto">
+      <p class="result-count">Showing <%= products.length %> of <%= total %> products</p>
+      <a class="view-all-p" href="/#products">VIEW ALL</a>
+      <div class="row g-0 row-cols-2 row-cols-md-3 row-cols-lg-4">
 <% products.forEach((product) => { %>
         <div class="col">
           <div class="product">
@@ -26,6 +44,7 @@
             <div class="product-text">
               <p class="product-price">US$<%= product.price.toFixed(2) %></p>
               <p class="product-description"><%= product.name %></p>
+              <%- include('partials/stock-label', { stock: product.stock }) %>
               <form action="/products/<%= product.id %>" method="get">
                 <button class="add-btn" type="submit">View Product</button>
               </form>
@@ -34,6 +53,21 @@
         </div>
 <% }) %>
       </div>
+      <nav class="shop-pages" aria-label="Product pages">
+<% if (page > 1) { %>
+        <a href="<%= pageUrl(page - 1) %>">Previous</a>
+<% } else { %>
+        <span class="disabled">Previous</span>
+<% } %>
+<% for (let number = 1; number <= totalPages; number++) { %>
+        <a href="<%= pageUrl(number) %>" <%- number === page ? 'class="current" aria-current="page"' : '' %>><%= number %></a>
+<% } %>
+<% if (page < totalPages) { %>
+        <a href="<%= pageUrl(page + 1) %>">Next</a>
+<% } else { %>
+        <span class="disabled">Next</span>
+<% } %>
+      </nav>
 <% } %>
     </section>
     <section class="full-media">

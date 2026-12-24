@@ -19,6 +19,9 @@
         <p class="item-type d-none d-lg-block"><%= product.category %></p>
         <p class="price">US$<%= product.price.toFixed(2) %></p>
         <p class="item-type"><strong><%= product.stock > 0 ? 'In stock' : 'Out of stock' %></strong></p>
+<% if (product.stock > 0 && product.stock < lowStockLimit) { %>
+        <p><span class="stock-label low-stock">Low stock</span></p>
+<% } %>
 <% if (product.category === 'Apparel') { %>
         <div class="size-chart">
           <p>Size</p>
@@ -63,6 +66,7 @@
           <div class="product-text">
             <p class="product-price">US$<%= item.price.toFixed(2) %></p>
             <p class="product-description"><%= item.name %></p>
+            <%- include('partials/stock-label', { stock: item.stock }) %>
           </div>
         </div>
 <% }) %>

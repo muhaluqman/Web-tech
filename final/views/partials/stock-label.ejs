@@ -1,0 +1,5 @@
+<% if (stock === 0) { %>
+<span class="stock-label out-of-stock">Out of stock</span>
+<% } else if (stock < lowStockLimit) { %>
+<span class="stock-label low-stock">Low stock</span>
+<% } %>
