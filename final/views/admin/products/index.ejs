@@ -1,4 +1,44 @@
 <%- include('../../partials/header', { title: 'Admin Products', stylesheet: 'style' }) %>
     <%- include('../../partials/admin-bar') %>
-    <h1 class="cart-title">Products</h1>
+<% messages.forEach((message) => { %>
+    <p class="flash-success"><%= message %></p>
+<% }) %>
+    <div class="admin-heading">
+      <h1 class="cart-title">Products</h1>
+      <a class="checkout-btn" href="/admin/products/new">Add new product</a>
+    </div>
+    <div class="table-responsive">
+      <table class="table align-middle">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+<% products.forEach((product) => { %>
+          <tr>
+            <td><%= product.name %></td>
+            <td><%= product.category %></td>
+            <td>US$<%= product.price.toFixed(2) %></td>
+            <td><%= product.stock %> <%- include('../../partials/stock-label', { stock: product.stock }) %></td>
+            <td>
+              <div class="admin-actions">
+                <a class="edit-btn" href="/admin/products/<%= product.id %>/edit">Edit</a>
+                <form action="/admin/products/<%= product.id %>/delete" method="post">
+                  <button class="add-btn" type="submit">Delete</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+<% }) %>
+        </tbody>
+      </table>
+    </div>
+<% if (products.length === 0) { %>
+    <p class="cart-title">No products available</p>
+<% } %>
 <%- include('../../partials/footer') %>

@@ -17,13 +17,23 @@
         </button>
         <img class="f1-logo" src="/images/f1-logo.svg" alt="F1 Store" />
 
-        <div class="search-bar d-none d-md-flex">
-          <img class="search-icon" src="/images/search.svg" alt="" />
+<% const searchForm = locals.showTeams ? 'shop-filters' : 'site-search'; %>
+<% if (!locals.showTeams) { %>
+        <form id="site-search" action="/#products" method="get"></form>
+<% } %>
+        <div class="search-bar <%= locals.showTeams ? 'd-flex' : 'd-none d-md-flex' %>">
+          <button class="search-submit" type="submit" form="<%= searchForm %>" aria-label="Search">
+            <img class="search-icon" src="/images/search.svg" alt="" />
+          </button>
 
           <input
             class="search"
             type="text"
+            name="q"
+            form="<%= searchForm %>"
+            value="<%= locals.q || '' %>"
             placeholder="What can we help you find?"
+            aria-label="Search products"
           />
         </div>
 

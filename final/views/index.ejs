@@ -14,8 +14,7 @@
       </div>
     </section>
     <section class="featured-products" id="products">
-      <form class="shop-filters" action="/#products" method="get">
-        <input type="text" name="q" value="<%= q %>" placeholder="Search products" aria-label="Search products" />
+      <form class="shop-filters" id="shop-filters" action="/#products" method="get">
         <select name="category" aria-label="Category">
           <option value="">All categories</option>
 <% categories.forEach((item) => { %>
@@ -27,7 +26,7 @@
           <option value="price_asc" <%= sort === 'price_asc' ? 'selected' : '' %>>Price: low to high</option>
           <option value="price_desc" <%= sort === 'price_desc' ? 'selected' : '' %>>Price: high to low</option>
         </select>
-        <button class="add-btn" type="submit">Search</button>
+        <button class="add-btn" type="submit">Apply</button>
       </form>
 <% if (storeIsEmpty) { %>
       <p class="cart-title">No products available</p>

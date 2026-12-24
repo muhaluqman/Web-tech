@@ -1,0 +1,42 @@
+<%- include('../../partials/header', { title: title, stylesheet: 'style' }) %>
+    <%- include('../../partials/admin-bar') %>
+    <div class="checkout-box">
+      <h1 class="cart-title"><%= title %></h1>
+<% errors.forEach((message) => { %>
+      <p class="error"><%= message %></p>
+<% }) %>
+      <form action="<%= action %>" method="post" novalidate>
+        <div class="form-field">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" value="<%= values.name %>" />
+        </div>
+        <div class="form-field">
+          <label for="price">Price (US$)</label>
+          <input type="text" inputmode="decimal" id="price" name="price" value="<%= values.price %>" />
+        </div>
+        <div class="form-field">
+          <label for="category">Category</label>
+          <select id="category" name="category">
+            <option value="">Choose a category</option>
+<% categories.forEach((item) => { %>
+            <option value="<%= item %>" <%= item === values.category ? 'selected' : '' %>><%= item %></option>
+<% }) %>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="image">Image URL</label>
+          <input type="text" id="image" name="image" value="<%= values.image %>" />
+        </div>
+        <div class="form-field">
+          <label for="description">Description</label>
+          <textarea id="description" name="description" rows="4"><%= values.description %></textarea>
+        </div>
+        <div class="form-field">
+          <label for="stock">Stock</label>
+          <input type="text" inputmode="numeric" id="stock" name="stock" value="<%= values.stock %>" />
+        </div>
+        <button class="checkout-btn" type="submit">Save product</button>
+      </form>
+      <a class="continue-link" href="/admin/products">Back to products</a>
+    </div>
+<%- include('../../partials/footer') %>

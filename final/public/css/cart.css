@@ -184,7 +184,6 @@
   gap: 0.75rem;
   padding: 0rem 0.5rem 1rem;
 }
-.shop-filters input,
 .shop-filters select {
   padding: 0.6rem 0.9rem;
   border: 1px solid #111;
@@ -192,9 +191,11 @@
   background: #fff;
   color: #111;
 }
-.shop-filters input {
-  flex: 1;
-  min-width: 12rem;
+.search-submit {
+  display: flex;
+  padding: 0;
+  border: none;
+  background: none;
 }
 .shop-filters .add-btn {
   width: auto;
@@ -265,4 +266,65 @@
   width: auto;
   margin: 0;
   padding: 0.5rem 1.5rem;
+}
+
+.form-field select {
+  width: 100%;
+  padding: 0.9rem;
+  border: 1px solid #111;
+  font-size: 1rem;
+  background: #fff;
+}
+.flash-success {
+  margin: 0rem 0.5rem 1rem;
+  padding: 0.75rem 1rem;
+  border-left: 5px solid #e10600;
+  background: #f4f5f5;
+  font-weight: bold;
+}
+.admin-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+.admin-heading .checkout-btn {
+  margin: 0;
+  padding: 0.75rem 1.5rem;
+}
+.admin-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.admin-actions .add-btn,
+.edit-btn {
+  width: auto;
+  margin: 0;
+  padding: 0.45rem 1.1rem;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+.edit-btn {
+  border: 1px solid #111;
+  text-decoration: none;
+}
+
+.featured-products .product img {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center top;
+}
+.featured-products .col {
+  display: flex;
+}
+.featured-products .product,
+.featured-products .product-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.featured-products .product-text form {
+  margin-top: auto;
 }

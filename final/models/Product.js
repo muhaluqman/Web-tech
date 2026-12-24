@@ -5,6 +5,7 @@ const productSchema = new mongoose.Schema(
     name: { type: String, required: [true, "Name is required"], trim: true },
     price: {
       type: Number,
+      cast: "Price must be a number",
       required: [true, "Price is required"],
       min: [0, "Price cannot be below 0"],
     },
@@ -18,7 +19,13 @@ const productSchema = new mongoose.Schema(
     },
     image: { type: String },
     description: { type: String },
-    stock: { type: Number, default: 10, min: [0, "Stock cannot be below 0"] },
+    stock: {
+      type: Number,
+      cast: "Stock must be a number",
+      required: [true, "Stock is required"],
+      default: 10,
+      min: [0, "Stock cannot be below 0"],
+    },
   },
   { timestamps: true },
 );
