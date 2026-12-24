@@ -1,0 +1,8 @@
+<% if (isAdmin) { %>
+<div class="admin-bar">
+  <a href="/admin/products">Admin products</a>
+  <form action="/admin/logout" method="post">
+    <button class="add-btn" type="submit">Logout</button>
+  </form>
+</div>
+<% } %>

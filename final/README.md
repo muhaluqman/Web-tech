@@ -9,7 +9,7 @@
 
 ## Run
 
-Copy `.env.example` to `.env` and set `MONGO_URI` (and `PORT` if needed).
+Copy `.env.example` to `.env` and set `MONGO_URI`, `ADMIN_PASSWORD` and `SESSION_SECRET` (and `PORT` if needed).
 
 ```
 npm install

@@ -1,0 +1,16 @@
+<%- include('../partials/header', { title: 'Admin Login', stylesheet: 'style' }) %>
+    <%- include('../partials/admin-bar') %>
+    <div class="checkout-box">
+      <h1 class="cart-title">Admin Login</h1>
+<% errors.forEach((message) => { %>
+      <p class="error"><%= message %></p>
+<% }) %>
+      <form action="/admin/login" method="post">
+        <div class="form-field">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" required />
+        </div>
+        <button class="checkout-btn" type="submit">Log in</button>
+      </form>
+    </div>
+<%- include('../partials/footer') %>
